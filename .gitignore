@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Session data and logs produced on the Jetson
+*.csv
+*.log
+.DS_Store
