@@ -40,7 +40,7 @@ All three expose the same `predict()` signature, so the engine can swap them by 
 | Module | Approach |
 |---|---|
 | `rule_regulator.py` | Transparent threshold rules over RTT, bandwidth, error rate, GPU load and temperature, CPU load. The baseline. |
-| `neural_regulator.py` | Learned model loaded from `model_weights.json` / `rf_model.json`. |
+| `neural_regulator.py` | Earlier learned-model experiment (random forest / MLP from `rf_model.json` / `model_weights.json`). Kept for reference; superseded by the XGBoost regulator and not exercised by the test suite. |
 | `xgboost_regulator.py` | XGBoost classifier (`best_model.json`, `scaler_params.json`, `metadata.json`) over lagged and rolling-window telemetry features. |
 
 ## Repository guide
@@ -53,17 +53,17 @@ All three expose the same `predict()` signature, so the engine can swap them by 
 | Regulators and models | `rule_regulator.py`, `neural_regulator.py`, `xgboost_regulator.py`, model and scaler JSON files |
 | Training data and training | `collect_training_data.py`, `dual_inference_collector.py`, `train_temporal.py` |
 | Evaluation | `compare_modes.py`, `analyze_session.py`, `rule_based_runner.py`, `load_generator.py`, `compression_benchmark.py` |
-| Tests | `test_decide.py`, `test_integration.py`, `test_regulator.py`, `test_brain.py`, `test_jetson_to_triton.py` |
+| Tests | `test_decide.py`, `test_integration.py` (offline, run in CI); `test_brain.py`, `test_jetson_to_triton.py` (need the live server) |
 | Documentation | [`docs/PROJECT_DOCUMENTATION.md`](docs/PROJECT_DOCUMENTATION.md): full design write-up |
 
 ## Running it
 
-The edge scripts target a Jetson TX2 (JetPack R32.7.6, Python 3.6) and expect the server details at the top of each script (`LAPTOP_IP` / `SERVER_IP`) to be set for your network.
+The edge scripts target a Jetson TX2 (JetPack R32.7.6, Python 3.6) and default to the lab server address `10.0.20.10`. Override it without editing code: `export NEF_SERVER_IP=<server ip>` (and `NEF_TRITON_URL=<ip>:8001` for the compression benchmark).
 
 On the GPU server:
 
 ```bash
-pip install flask "tritonclient[grpc]" opencv-python-headless numpy
+pip install -r requirements-server.txt
 python3 server_proxy_v2.py          # listens on :5000, talks to Triton on localhost:8001
 ```
 
@@ -72,7 +72,10 @@ On the Jetson:
 ```bash
 OPENBLAS_CORETYPE=ARMV8 python3 main_pipeline.py     # adaptive pipeline
 OPENBLAS_CORETYPE=ARMV8 python3 test_decide.py       # unit tests, no hardware needed
+python3 test_integration.py                          # pipeline tests with camera/Triton stubbed
 ```
+
+Offline analysis and training dependencies are in `requirements-analysis.txt`; `requirements-dev.txt` is enough to run the tests.
 
 ## Tech stack
 

@@ -1,0 +1,11 @@
+# Offline analysis, training and benchmarking (workstation, not the Jetson)
+numpy
+pandas
+scikit-learn
+xgboost
+joblib
+shap
+matplotlib
+seaborn
+requests
+prometheus_client

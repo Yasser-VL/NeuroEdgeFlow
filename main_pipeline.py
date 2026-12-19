@@ -82,7 +82,7 @@ import urllib.request
 # CONFIGURATION
 # =============================================================================
 
-LAPTOP_IP        = "10.0.20.10"    # update each session with sed
+LAPTOP_IP        = os.environ.get("NEF_SERVER_IP", "10.0.20.10")    # override with NEF_SERVER_IP
 PROXY_URL        = "http://" + LAPTOP_IP + ":5000"   # HTTP proxy (replaces gRPC)
 INFER_ENDPOINT   = "/infer"        # full detection — returns detections + timings_ms
 INFER_TIMEOUT_S  = 5.0             # per-request timeout (proxy avg ~565 ms)

@@ -1,0 +1,3 @@
+# Enough to run the offline test suite (no hardware needed)
+numpy
+prometheus_client

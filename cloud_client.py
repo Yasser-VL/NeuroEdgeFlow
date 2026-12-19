@@ -42,7 +42,7 @@ except ImportError:
  
  
 # ─── CONFIG ──────────────────────────────────────────────────────────────────
-SERVER_IP    = "10.0.20.10"             # Triton proxy server IP
+SERVER_IP    = os.environ.get("NEF_SERVER_IP", "10.0.20.10")             # Triton proxy server IP
 PROXY_PORT   = 5000                     # Flask proxy port
 VIDEO_SOURCE = "/home/nvidia/test_video.mp4"
 CSV_OUT      = os.path.expanduser("~/always_cloud_dataset.csv")

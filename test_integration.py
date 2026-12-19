@@ -107,30 +107,25 @@ def section(t):
 # =============================================================================
 
 def test_fps_tracker():
-    section("FPS tracker — rolling window")
+    section("FPS tracker — latency based (1000 / inference_ms)")
 
     tracker = _FPSTracker(window=10)
 
     # No data yet
-    fps = tracker.update()
-    _assert(fps == 0.0, "single sample → 0 FPS")
+    _assert(tracker.update() == 0.0, "no latency yet -> 0 FPS")
 
-    # Feed 10 samples 10ms apart → ~100 FPS
-    for _ in range(9):
-        time.sleep(0.01)
-        tracker.update()
-    fps = tracker.update()
-    _assert(80.0 < fps < 120.0,
-            "10 samples 10ms apart → ~100 FPS",
+    # 10 ms inference -> 100 FPS
+    fps = tracker.update(10.0)
+    _assert(abs(fps - 100.0) < 1e-6, "10 ms inference -> 100 FPS",
             "got {:.1f}".format(fps))
 
-    # Window rolls — oldest sample falls off
-    fps_before = fps
-    time.sleep(0.1)
-    fps_after = tracker.update()
-    _assert(fps_after < fps_before,
-            "FPS drops after slow frame", "before={:.1f} after={:.1f}".format(
-                fps_before, fps_after))
+    # A slower frame lowers the FPS
+    fps_after = tracker.update(100.0)
+    _assert(fps_after < fps, "FPS drops after slow frame",
+            "before={:.1f} after={:.1f}".format(fps, fps_after))
+
+    # Calling without a latency keeps the last value
+    _assert(tracker.update() == fps_after, "no new latency keeps last FPS")
 
 
 def test_frame_queue_non_blocking():

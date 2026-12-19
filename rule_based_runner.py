@@ -74,7 +74,7 @@ except Exception as exc:
 
 
 # ─── CONFIG ──────────────────────────────────────────────────────────────────
-SERVER_IP    = "10.0.20.10"
+SERVER_IP    = os.environ.get("NEF_SERVER_IP", "10.0.20.10")
 PROXY_PORT   = 5000
 VIDEO_SOURCE = "/home/nvidia/test_video.mp4"
 CSV_OUT      = os.path.expanduser("~/rule_based_dataset.csv")

@@ -1,0 +1,5 @@
+# GPU server side: Flask proxy in front of Triton (server_proxy_v2.py)
+flask
+tritonclient[grpc]
+opencv-python-headless
+numpy

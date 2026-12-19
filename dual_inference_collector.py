@@ -61,7 +61,7 @@ if not TRITON_GRPC and not TRITON_HTTP:
 # CONFIGURATION
 # =============================================================================
 
-SERVER_IP    = "10.0.20.10"
+SERVER_IP    = os.environ.get("NEF_SERVER_IP", "10.0.20.10")
 GRPC_URL     = SERVER_IP + ":8001"
 HTTP_URL     = SERVER_IP + ":8000"
 MODEL_NAME   = "yolov5su"

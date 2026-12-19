@@ -47,7 +47,7 @@ except ImportError:
     sys.exit(1)
 
 # ─── CONFIG ──────────────────────────────────────────────────────────────────
-SERVER_IP    = "10.0.20.10"        # Flask proxy host (same as Triton host)
+SERVER_IP    = os.environ.get("NEF_SERVER_IP", "10.0.20.10")        # Flask proxy host (same as Triton host)
 PROXY_PORT   = 5000                # Flask proxy port (NOT Triton's 8001)
 INPUT_SIZE   = 640
 

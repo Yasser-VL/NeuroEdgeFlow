@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Byte-compile all scripts
+        # train_temporal.py is a Colab export containing "!pip" lines, so it is skipped
+        run: python -m py_compile $(ls *.py | grep -v '^train_temporal.py$')
+      - name: Decision-logic unit tests
+        run: python test_decide.py
+      - name: Pipeline integration tests (hardware stubbed)
+        run: python test_integration.py

@@ -10,10 +10,10 @@
 #       /infer_fast   → benchmark only (faster, for latency data collection)
 #   - Better timing breakdown
 #
-# ركب على السيرفر:
+# Install on the server:
 #   pip install flask "tritonclient[grpc]" opencv-python-headless numpy
 #
-# شغل:
+# Run:
 #   python3 server_proxy_v2.py
 # ─────────────────────────────────────────────────────────────────────────────
 

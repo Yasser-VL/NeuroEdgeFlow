@@ -2,7 +2,7 @@
 import time, cv2, numpy as np, os
 import tritonclient.grpc as grpcclient
 
-SERVER_URL = "10.0.20.10:8001"
+SERVER_URL = os.environ.get("NEF_TRITON_URL", "10.0.20.10:8001")
 MODEL_NAME = "yolov5su"
 IMAGE_PATH = os.path.expanduser("~/yolov5/data/images/bus.jpg")
 

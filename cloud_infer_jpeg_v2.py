@@ -6,11 +6,11 @@
 #   cloud_infer_jpeg(server_ip, frame)        → benchmarking only (fast)
 #   cloud_infer_jpeg_full(server_ip, frame)   → full object detection
 #
-# للاستخدام في collect_training_data.py:
+# Usage in collect_training_data.py:
 #   from cloud_infer_jpeg_v2 import cloud_infer_jpeg
 #   cloud_ms = cloud_infer_jpeg(SERVER_IP, frame)
 #
-# للاستخدام في main_pipeline.py:
+# Usage in main_pipeline.py:
 #   from cloud_infer_jpeg_v2 import cloud_infer_jpeg_full
 #   detections, cloud_ms = cloud_infer_jpeg_full(SERVER_IP, frame)
 # ─────────────────────────────────────────────────────────────────────────────

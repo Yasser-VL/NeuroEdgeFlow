@@ -54,7 +54,7 @@ except ImportError:
 # CONFIGURATION
 # =============================================================================
 
-LAPTOP_IP           = "10.0.20.10"      # laptop endpoint
+LAPTOP_IP           = os.environ.get("NEF_SERVER_IP", "10.0.20.10")      # laptop endpoint
 PUSHGATEWAY_URL     = None                # Set to IP:9091 if Pushgateway is running
 PUSHGATEWAY_JOB     = "adaptive_engine"
 

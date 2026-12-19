@@ -60,7 +60,7 @@ PROM_ERROR_RATE = Gauge(
 # Configuration
 # ─────────────────────────────────────────────
 
-CLOUD_IP         = '10.0.20.10'   # Server running Triton
+CLOUD_IP         = os.environ.get("NEF_SERVER_IP", "10.0.20.10")   # Server running Triton
 PING_COUNT       = 4                # Pings per measurement cycle
 MONITOR_INTERVAL = 2.0              # Seconds between measurements (matches Sprint 5 decision cycle)
 CSV_LOG_PATH     = os.path.expanduser('~/network_monitor.csv')
